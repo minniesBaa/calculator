@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/layout/activity_main.xml -->
+<!-- Text at the top, scrollable 3-column button grid filling the rest. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@android:color/black"
+    android:paddingTop="20dp"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
+
+    <!-- Text at the top. Extra side padding keeps it clear of a round screen's curved edge.
+         Swap TextView for EditText if you want the user to type into it. -->
+    <TextView
+        android:id="@+id/headerText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:maxLines="2"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="@android:color/white"
+        android:textSize="15sp" />
+
+    <!-- Scrollable area. height=0dp + weight=1 makes it take all remaining space.
+         focusable lets the watch's rotating crown/bezel scroll it. -->
+    <ScrollView
+        android:id="@+id/buttonScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:paddingBottom="36dp"
+        android:clipToPadding="false"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:scrollbars="vertical">
+
+        <!-- 3 buttons per row. The buttons are added from Java (MainActivity). -->
+        <GridLayout
+            android:id="@+id/buttonGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3" />
+    </ScrollView>
+</LinearLayout>
